@@ -1,0 +1,25 @@
+UniformCumulants.uniform_probability : UniformCumulants.uniformMeasure Set.univ = 1
+'UniformCumulants.uniform_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.analytic_K (t : ℝ) : AnalyticAt ℝ UniformCumulants.K t
+'UniformCumulants.analytic_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.uniform_mgf (t : ℝ) (ht : t ≠ 0) :
+  ProbabilityTheory.mgf (fun u => u) UniformCumulants.uniformMeasure t = Real.exp (-(t / 2)) * (Real.exp t - 1) / t
+'UniformCumulants.uniform_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.scaled_deriv_cgf (t : ℝ) (ht : t ≠ 0) :
+  t * deriv UniformCumulants.K t = t / 2 * ((Real.exp t + 1) / (Real.exp t - 1)) - 1
+'UniformCumulants.scaled_deriv_cgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.deriv_cgf (t : ℝ) (ht : t ≠ 0) : deriv UniformCumulants.K t = 1 / (Real.exp t - 1) - 1 / t + 1 / 2
+'UniformCumulants.deriv_cgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.cumulant_even (m : ℕ) (hm : 0 < m) :
+  UniformCumulants.cumulant (2 * m) = ↑(bernoulli (2 * m)) / (2 * ↑m)
+'UniformCumulants.cumulant_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.cumulant_odd (m : ℕ) : UniformCumulants.cumulant (2 * m + 1) = 0
+'UniformCumulants.cumulant_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.cumulant_even_ne_zero (m : ℕ) (hm : 0 < m) : UniformCumulants.cumulant (2 * m) ≠ 0
+'UniformCumulants.cumulant_even_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.cumulant_succ_ne_zero (k : ℕ) (hk : Odd k) : UniformCumulants.cumulant (k + 1) ≠ 0
+'UniformCumulants.cumulant_succ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformCumulants.cumulant_even_zeta (m : ℕ) (hm : 0 < m) :
+  UniformCumulants.cumulant (2 * m) =
+    (-1) ^ (m + 1) * ↑(2 * m).factorial / (↑m * (2 * Real.pi) ^ (2 * m)) * UniformCumulants.zEven m
+'UniformCumulants.cumulant_even_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]

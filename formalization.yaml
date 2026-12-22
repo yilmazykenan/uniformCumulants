@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Cumulants of the centered uniform distribution in Lean 4"
+  description: >-
+    For the identity random variable on a unit interval centered at zero,
+    we determine every positive-order derivative at zero of the log moment
+    generating function. Odd cumulants vanish. The cumulant of order 2m is
+    the Bernoulli number B_{2m} divided by 2m for m ≥ 1. Its representation
+    by a positive inverse-power sum with an explicit signed factor proves
+    nonvanishing at every positive even order. The proof compares two
+    convergent expansions of the scaled logarithmic derivative.
+  authors: ["Y. Kenan Yılmaz"]
+  responsible_maintainers: ["Y. Kenan Yılmaz"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math.NT"]
+  msc2020: ["60E10", "11B68"]
+sources:
+  - title: "A probabilistic interpretation of a sequence related to Narayana polynomials"
+    authors: ["T. Amdeberhan", "V. H. Moll", "C. Vignat"]
+    id: "https://arxiv.org/abs/1202.1203"
+    location: "Section 7, equations (7.21)–(7.25) in the Tulane manuscript, p. 20"
+    type: paper
+    relationship: adapts
+    note: >-
+      The uniform law on [-1,1] scales to the unit interval by division by two.
+      The proof works directly on the smaller interval. Only the cumulant formulas
+      are in scope. No endorsement by the cited authors is claimed.
+  - title: "NIST Digital Library of Mathematical Functions, Bernoulli and Euler polynomials"
+    id: "https://dlmf.nist.gov/24.2"
+    location: "Section 24.2(i), Bernoulli numbers and polynomials"
+    type: other
+    relationship: background
+    note: "The generating function uses the convention B₁ = −1/2."
+  - title: "NIST Digital Library of Mathematical Functions, Riemann zeta function"
+    id: "https://dlmf.nist.gov/25.6"
+    location: "Section 25.6(i), integer arguments"
+    type: other
+    relationship: background
+    note: "Euler’s even zeta identity is invoked through Mathlib."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+    relationship: builds-on
+    note: "Uses Mathlib's cgf, analyticAt_cgf, Bernoulli power series and hasSum_zeta_nat."
+  - id: "UniformCumulants v1.0.0, Y. Kenan Yılmaz, 21 December 2026, Lean 4.24.0"
+    relationship: supersedes
+    note: "The earlier standalone module is the source of the ten declarations. The current version separates statements from proofs and updates the library calls."
+status:
+  scope: >-
+    Ten results for the identity under restricted Lebesgue measure on (−1/2,1/2].
+    The generating function and derivative quotients assume t ≠ 0.
+    Analyticity holds for every real t, including zero. The two formulas for
+    positive even orders use natural m ≥ 1. The odd formula includes m = 0.
+    The zeta expression is a real sum. No analytic continuation is used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT and Codex (original model revision unrecorded)"]
+      framework: "ChatGPT with Codex"
+      tool_setup: "AI-assisted drafting of the original note and Lean proofs with Lean 4.24.0 and Mathlib v4.24.0."
+      prompting_notes: "Derive the cumulants as derivatives of the log moment generating function and check the parity formulas for all orders."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Port to Lean 4.37.1, separation of statements and proofs, Lake build, axiom checks and preparation of documentation."
+      prompting_notes: "Prepare the ten-result centered-uniform project for submission."
+  spend_usd: "not tracked"
+  notes: >-
+    Y. Kenan Yılmaz selected the scope and directed the project. OpenAI
+    ChatGPT and Codex provided substantial assistance, including generating
+    the proof scripts, debugging them using the Lean compiler and drafting
+    the mathematical account.
+fidelity:
+  divergences: >-
+    X uniform on [-1,1] is rescaled to U = X/2 in law. The omitted left
+    endpoint has measure zero. The proof formalizes the centered unit case
+    directly, without an abstract rescaling lemma or the Narayana polynomial
+    results. Mathlib supplies Euler's identity. The sign follows from the
+    signed formula and positivity, with no separate sign theorem advertised.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The ten signatures and axiom lists were compared with the earlier Lean
+    output during the port. Con-ron matched the ten statements to their proofs
+    and NanoDa checked the exported solution. No independent human review or source-author
+    approval is claimed.
+acknowledgements: "Lean and Mathlib contributors. The accompanying documentation describes the role of AI assistance."

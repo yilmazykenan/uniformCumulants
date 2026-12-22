@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UniformCumulants.uniform_probability",
+    "UniformCumulants.analytic_K",
+    "UniformCumulants.uniform_mgf",
+    "UniformCumulants.scaled_deriv_cgf",
+    "UniformCumulants.deriv_cgf",
+    "UniformCumulants.cumulant_even",
+    "UniformCumulants.cumulant_odd",
+    "UniformCumulants.cumulant_even_ne_zero",
+    "UniformCumulants.cumulant_succ_ne_zero",
+    "UniformCumulants.cumulant_even_zeta"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

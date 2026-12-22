@@ -1,0 +1,218 @@
+% Compile with XeLaTeX twice. Fonts: Latin Modern Roman, Latin Modern Math, Open Sans.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor,booktabs,hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setsansfont{Open Sans}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{182B3D}
+\definecolor{sea}{HTML}{006964}
+\definecolor{muted}{HTML}{486172}
+\definecolor{line}{HTML}{AFCCCA}
+\hypersetup{pdftitle={Cumulants of the centered uniform distribution in Lean 4},
+ pdfauthor={Y. Kenan Yılmaz},pdfsubject={Probability and formal verification},
+ colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{myheadings}
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\color{sea}\bfseries
+ PROBABILITY THEORY\hfill\color{muted}\normalfont\sffamily\footnotesize
+ Formalization note\quad / \quad 21 December 2026}\vskip5pt\color{line}\hrule}}
+\def\@oddfoot{\vbox{\color{line}\hrule\vskip6pt\hbox to\textwidth{\color{muted}\sffamily
+ \footnotesize Y. Kenan Yılmaz\hfill Uniform cumulants\quad / \quad\textbf{\thepage}}}}
+\makeatother
+\newcommand{\hd}[2]{\par\addvspace{11pt}{\sffamily\bfseries\large\color{sea}#1\quad\color{ink}#2\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\small\color{sea}#1}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.055}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\fontsize{25}{29}\selectfont\bfseries Cumulants of the centered uniform\\distribution in Lean 4\par}
+\vspace{5pt}
+{\sffamily\textbf{Y. Kenan Yılmaz}\quad
+\small\href{https://orcid.org/0009-0003-0368-556X}{ORCID\enspace 0009-0003-0368-556X}\par}
+\vspace{4pt}
+\lead{Abstract}The variance of the uniform law on an interval of length one is $1/12$.
+What replaces this fraction at higher orders? We formalize the classical answer for the
+centered law. We compare two expansions of $tK^\prime(t)$, where $K$ is the cumulant generating function, to identify every cumulant. Euler's formula for even zeta values
+then explains why the nonzero cumulants alternate in sign.
+
+\hd{1}{The distribution and the main result}
+Let $\mu$ be Lebesgue measure restricted to $I=(-1/2,1/2]$. Since $\mu(\R)=1$, the
+identity $U(u)=u$ on this probability space has the centered uniform law. Write
+\[
+ M(t)=\E_\mu[\ee^{tU}],\qquad K(t)=\log M(t),\qquad
+ \kappa_n=K^{(n)}(0)\quad(n\ge1).
+\]
+Use the Bernoulli convention $B_1=-1/2$. For $m\ge1$, write
+$\zeta(2m)=\sum_{j=1}^{\infty}j^{-2m}$.
+
+\lead{Theorem}Every odd cumulant vanishes, including the mean. For each integer $m\ge1$,
+{\color{sea}
+\[
+ \boxed{\displaystyle\quad\kappa_{2m}=\frac{B_{2m}}{2m}
+ =(-1)^{m+1}\frac{(2m)!}{m(2\pi)^{2m}}\,\zeta(2m).\quad}
+\]}
+In particular, $\kappa_{2m}\ne0$ for every $m\ge1$. Equivalently, $\kappa_{k+1}\ne0$
+for every odd natural number $k$. The first four even orders give
+\[
+ \kappa_2=\frac1{12},\qquad \kappa_4=-\frac1{120},\qquad
+ \kappa_6=\frac1{252},\qquad \kappa_8=-\frac1{240}.
+\]
+
+\lead{Example}The fourth moment is positive, yet the fourth cumulant is negative.
+Indeed, integration gives $\E[U^2]=1/12$ and $\E[U^4]=1/80$. Expanding
+$\log M(t)$ through degree four and using symmetry gives
+\[
+ \kappa_4=\E[U^4]-3(\E[U^2])^2=\frac{1}{80}-3\left(\frac1{12}\right)^2
+ =-\frac1{120}=\frac{B_4}{4}.
+\]
+
+\hd{2}{From the integral to an analytic function}
+For real $t$ the integrand $\ee^{tu}$ is positive. Its exponential series converges uniformly for
+$u\in I$ and $|t|\le T$, by comparison with the series for $\exp(T/2)$.
+Termwise integration gives a power series of infinite radius for $M$. Hence
+$K$ is real analytic everywhere. We have $M(0)=1$ and, for $t\ne0$,
+\[
+ M(t)=\int_{-1/2}^{1/2}\ee^{tu}\dd u
+ =\ee^{-t/2}\frac{\ee^t-1}{t}.
+\]
+For $t\ne0$, logarithmic differentiation gives $K'=M'/M$. In particular,
+\[
+ K'(t)=\frac{1}{\ee^t-1}-\frac1t+\frac12,\qquad
+ tK'(t)=\frac{t}{2}\frac{\ee^t+1}{\ee^t-1}-1.
+\]
+The product $tK'(t)$ is analytic at zero and takes the value zero there. This lets us
+compare coefficients without dividing a power series by $t$.
+
+\newpage
+\hd{3}{Why Bernoulli numbers appear}
+The defining expansion for the Bernoulli numbers near zero [1] is
+\[
+ F(t)=\frac{t}{\ee^t-1}=\sum_{n=0}^{\infty}B_n\frac{t^n}{n!},
+ \qquad F(0)=1.
+\]
+The singularity at zero is removable since $(\ee^t-1)/t$ has constant term one.
+The identity $F(-t)=F(t)+t$ makes $F(t)+t/2$ even. Thus $B_1=-1/2$ and all
+higher odd coefficients vanish. Near zero, Section 2 now gives
+\[
+ tK'(t)=F(t)+\frac t2-1
+ =\sum_{m=1}^{\infty}B_{2m}\frac{t^{2m}}{(2m)!}.
+\]
+On the other hand, Taylor expansion of $K'$ at zero gives
+\[
+ tK'(t)=\sum_{n=1}^{\infty}\kappa_n\frac{t^n}{(n-1)!}.
+\]
+Uniqueness of the coefficients yields $\kappa_{2m+1}=0$ for $m\ge0$. At degree
+$2m$, the factorials differ by the factor $2m$, giving $\kappa_{2m}=B_{2m}/(2m)$.
+
+\hd{4}{Even zeta values and nonvanishing}
+For completeness, we derive the even zeta identity [2] used in the formalization.
+Define $B_n(x)$ by $F(t)\ee^{xt}=\sum_{n\ge0}B_n(x)t^n/n!$. Differentiation
+in $x$, followed by comparison at $x=1$ and $x=0$, gives
+\[
+ B'_n(x)=nB_{n-1}(x),\qquad
+ B_n(1)-B_n(0)=
+ \begin{cases}1&n=1,\\0&n\ne1.\end{cases}
+\]
+The derivative formula holds for $n\ge1$. In particular, $\int_0^1 B_n(x)\dd x=0$
+for $n\ge1$. For an integer $j\ne0$, let $c_n(j)=\int_0^1 B_n(x)\ee^{-2\pi i jx}\dd x$.
+Integration by parts separates the endpoint contribution from the integral,
+\[
+ c_n(j)=-\frac{B_n(1)-B_n(0)}{2\pi i j}+\frac{n}{2\pi i j}c_{n-1}(j)
+ \qquad(n\ge1).
+\]
+Since $c_0(j)=0$, only the first step contributes a boundary term. We obtain
+\[
+ c_1(j)=-\frac1{2\pi i j},\qquad
+ c_n(j)=\frac{n}{2\pi i j}c_{n-1}(j)=-\frac{n!}{(2\pi i j)^n}\quad(n\ge2).
+\]
+For $n=2m\ge2$, the periodic extension is continuous and piecewise smooth.
+Its Fourier series converges to $B_{2m}(0)$ at zero and converges absolutely by the
+displayed bound. Pairing $j$ with $-j$ gives
+\[
+ B_{2m}=B_{2m}(0)=\sum_{j\ne0}c_{2m}(j)
+ =(-1)^{m+1}\frac{2(2m)!}{(2\pi)^{2m}}\zeta(2m).
+\]
+Division by $2m$ proves the zeta formula. The series defining $\zeta(2m)$ is
+strictly positive, so the sign of $\kappa_{2m}$ is $(-1)^{m+1}$. Finally, if
+$k=2r+1$ then $k+1=2(r+1)$, a positive even order. This proves both
+nonvanishing statements.\hfill$\mdlgwhtsquare$
+
+\newpage
+\hd{5}{What Lean checks}
+The module uses Mathlib's \code{ProbabilityTheory.cgf} for the identity variable
+under the restricted measure. It defines \code{cumulant n} as \code{iteratedDeriv n K 0}.
+Thus the Bernoulli formula is a theorem about derivatives. The ten declarations below belong to \mbox{\code{UniformCumulants}}.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rl@{\hspace{23pt}}l@{}}
+\toprule
+\multicolumn{1}{@{}l}{\sffamily\bfseries\color{sea}No.}&\sffamily\bfseries\color{sea}Lean declaration&\sffamily\bfseries\color{sea}Mathematical statement\\
+\midrule
+1&\code{uniform_probability}&$\mu(\R)=1$\\
+2&\code{analytic_K}&$K$ is real analytic at every $t\in\R$\\
+3&\code{uniform_mgf}&$M(t)=\ee^{-t/2}(\ee^t-1)/t$ for $t\ne0$\\
+4&\code{scaled_deriv_cgf}&$tK'(t)=(t/2)(\ee^t+1)/(\ee^t-1)-1$ for $t\ne0$\\
+5&\code{deriv_cgf}&$K'(t)=1/(\ee^t-1)-1/t+1/2$ for $t\ne0$\\
+6&\code{cumulant_even}&$\kappa_{2m}=B_{2m}/(2m)$ for $m\ge1$\\
+7&\code{cumulant_odd}&$\kappa_{2m+1}=0$ for $m\ge0$\\
+8&\code{cumulant_even_ne_zero}&$\kappa_{2m}\ne0$ for $m\ge1$\\
+9&\code{cumulant_succ_ne_zero}&$\kappa_{k+1}\ne0$ for odd $k\in\mathbb N$\\
+10&\code{cumulant_even_zeta}&$\kappa_{2m}=(-1)^{m+1}(2m)!\,\zeta(2m)/(m(2\pi)^{2m})$ for $m\ge1$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\lead{Convergence}Lean uses Mathlib's \code{hasSum_zeta_nat} [4] for the identity
+derived in Section 4. It represents $\zeta(2m)$ by the real series \code{zEven m}.
+Writing $x=t/(2\pi)$, the absolute value of each term of the even Bernoulli series is
+\[
+ \frac{|B_{2m}t^{2m}|}{(2m)!}=2|x|^{2m}\zeta(2m)
+ \le 2|x|^{2m}\zeta(2).
+\]
+For $|x|<1$ the geometric bound justifies absolute summation. The proof multiplies
+the Bernoulli series by $\ee^t-1$, applies the formal power series identity, and
+compares coefficients with the derivative series from Section 3.
+
+\lead{Verification}The accompanying source passed Lean 4.24.0 with Mathlib
+v4.24.0 and warnings treated as errors. Each of the ten axiom reports lists only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive includes
+the commands and compiler output. The example in Section 1 is a hand calculation.
+
+\lead{Replay}With Elan and Git installed, run these commands from the extracted directory.
+\par\begingroup\small\ttfamily
+lake update\\
+lake exe cache get\\
+lake env lean -j3 -DwarningAsError=true UniformCumulants.lean\par\endgroup
+
+\lead{Provenance}These identities are classical. Reference [3] uses a uniform
+variable $X$ on $[-1,1]$. Taking $U=X/2$ in distribution multiplies its cumulant
+of order $n$ by $2^{-n}$. OpenAI ChatGPT and Codex assisted substantially in
+writing this note and generating the Lean proofs.
+
+{\sffamily\bfseries\large References\par}
+{\small\setlength{\parskip}{3pt}
+[1]\enspace NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/24.2}{§24.2, Definitions and Generating Functions.}\par
+[2]\enspace NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/25.6}{§25.6, Integer Arguments.}\par
+[3]\enspace T. Amdeberhan, V. H. Moll and C. Vignat.
+\href{https://www.math.tulane.edu/~vhm/papers_html/narayana.pdf\#page=20}{\emph{A probabilistic interpretation of a sequence related to Narayana polynomials}}, p.~20, equations (7.21)--(7.25).\par
+[4]\enspace Mathlib v4.24.0.
+\href{https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/NumberTheory/ZetaValues.lean}{\code{NumberTheory.ZetaValues}} and
+\href{https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/Probability/Moments/MGFAnalytic.lean}{\code{Probability.Moments.MGFAnalytic}}.\par}
+\end{document}
